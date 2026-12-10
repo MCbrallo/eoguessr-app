@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and legal notice · EOGuessr</title>
+<meta name="description" content="What EOGuessr stores, why, who else is involved and how to get rid of it. In English, Spanish and Galician.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B0E1C">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://eoguessr.app/privacidad.html">
+<link rel="alternate" hreflang="en" href="https://eoguessr.app/privacidad.html#en">
+<link rel="alternate" hreflang="es" href="https://eoguessr.app/privacidad.html#es">
+<link rel="alternate" hreflang="gl" href="https://eoguessr.app/privacidad.html#gl">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link href="/vendor/fonts-new.css" rel="stylesheet">
+<style>
+  :root {
+    --fondo:#0B0E1C; --tinta:#F7F0DF; --suave:#B9C0D4; --tenue:#8A93AE;
+    --oro:#F0B33F; --agua:#4EC1CE; --crema:#FBEEE0; --negro:#12152E; --sombra:#182033;
+    --borde:rgba(247,240,223,0.13);
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { animation:none !important; transition:none !important; } }
+  body {
+    margin:0; color:var(--tinta); background:var(--fondo);
+    background-image:radial-gradient(circle at 1px 1px, rgba(247,240,223,0.045) 1px, transparent 0);
+    background-size:22px 22px;
+    font-family:'Bricolage Grotesque', system-ui, sans-serif; font-size:16.5px; line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ── barra de arriba: volver, marca e idioma ─────────────────────────── */
+  .barra {
+    position:sticky; top:0; z-index:20;
+    display:flex; align-items:center; gap:14px;
+    padding:11px 20px; background:rgba(11,14,28,0.92);
+    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--borde);
+  }
+  .volver {
+    display:inline-flex; align-items:center; gap:8px; flex:none;
+    padding:9px 16px 9px 12px; border-radius:999px; text-decoration:none;
+    background:var(--crema); color:var(--negro); border:2.5px solid var(--negro);
+    box-shadow:0 3px 0 var(--sombra);
+    font-weight:700; font-size:13.5px;
+    transition:transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .volver:hover { transform:translateY(-1px); box-shadow:0 4px 0 var(--sombra); color:var(--negro); }
+  .volver:active { transform:translateY(2px); box-shadow:0 1px 0 var(--sombra); }
+  .volver svg { display:block; }
+  .marca {
+    flex:1; min-width:0; font-family:'Archivo Black', system-ui, sans-serif;
+    font-size:15px; letter-spacing:0.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .marca em { font-style:normal; color:var(--tenue); font-family:'IBM Plex Mono', monospace; font-size:10px; letter-spacing:0.26em; display:block; font-weight:400; }
+  .idiomas { display:flex; gap:5px; flex:none; }
+  .idiomas button {
+    font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.1em; font-weight:600;
+    padding:8px 11px; border-radius:9px; cursor:pointer;
+    background:transparent; color:var(--suave); border:1.5px solid var(--borde);
+  }
+  .idiomas button:hover { color:var(--tinta); border-color:rgba(247,240,223,0.3); }
+  .idiomas button[aria-pressed="true"] { background:var(--oro); color:var(--negro); border-color:var(--oro); }
+
+  a:focus-visible, button:focus-visible, .volver:focus-visible, .saltar:focus {
+    outline:3px solid var(--agua); outline-offset:3px; border-radius:8px;
+  }
+  .saltar {
+    position:absolute; left:-9999px; top:8px; z-index:40;
+    background:var(--crema); color:var(--negro); padding:10px 16px; border-radius:10px;
+    font-weight:700; text-decoration:none;
+  }
+  .saltar:focus { left:14px; }
+
+  /* ── cuerpo ──────────────────────────────────────────────────────────── */
+  main { max-width:780px; margin:0 auto; padding:40px 22px 100px; }
+  .kicker { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.2em; color:var(--oro); margin:0 0 12px; }
+  h1 { font-family:'Archivo Black', system-ui, sans-serif; font-size:clamp(30px, 6vw, 44px); line-height:1.08; margin:0 0 14px; letter-spacing:-0.01em; }
+  .entradilla { font-size:19px; color:var(--suave); margin:0 0 32px; max-width:62ch; }
+
+  /* tarjeta crema, el mismo sistema visual del juego */
+  .resumen {
+    background:var(--crema); color:var(--negro); border:2.5px solid var(--negro);
+    border-radius:18px; box-shadow:0 4px 0 var(--sombra); padding:22px 24px; margin:0 0 44px;
+  }
+  .resumen h2 { font-family:'Archivo Black', system-ui, sans-serif; font-size:13px; letter-spacing:0.12em; margin:0 0 14px; color:#B26A2C; text-transform:uppercase; }
+  .resumen ul { margin:0; padding:0; list-style:none; display:grid; gap:11px; }
+  .resumen li { display:flex; gap:11px; align-items:flex-start; font-size:16px; line-height:1.55; }
+  .resumen li b { flex:none; width:21px; height:21px; margin-top:3px; border-radius:6px; background:var(--negro); color:var(--crema); display:grid; place-items:center; font-size:12px; font-family:'IBM Plex Mono', monospace; }
+
+  section.bloque { margin:0 0 40px; scroll-margin-top:90px; }
+  h2.titulo {
+    font-family:'Archivo Black', system-ui, sans-serif; font-size:21px; line-height:1.25;
+    margin:0 0 12px; display:flex; gap:12px; align-items:baseline;
+  }
+  h2.titulo i {
+    font-style:normal; font-family:'IBM Plex Mono', monospace; font-size:12px;
+    color:var(--oro); flex:none; letter-spacing:0.08em;
+  }
+  p { margin:0 0 14px; }
+  .bloque ul { margin:0 0 14px; padding-left:0; list-style:none; }
+  .bloque ul li { position:relative; padding-left:20px; margin-bottom:9px; }
+  .bloque ul li::before { content:""; position:absolute; left:3px; top:11px; width:6px; height:6px; border-radius:2px; background:var(--oro); }
+  strong { color:var(--tinta); }
+  .suave { color:var(--tenue); font-size:15px; }
+  a { color:var(--agua); text-underline-offset:3px; }
+  a:hover { color:var(--oro); }
+
+  .ficha {
+    background:rgba(247,240,223,0.045); border:1px solid var(--borde);
+    border-left:3px solid var(--oro); border-radius:14px; padding:16px 18px; margin:0 0 20px;
+  }
+  .ficha b { display:block; font-family:'Archivo Black', system-ui, sans-serif; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:var(--oro); margin-bottom:7px; }
+
+  .tabla { display:grid; gap:10px; margin:0 0 16px; }
+  .tabla > div { display:grid; grid-template-columns:minmax(150px, 215px) 1fr; gap:6px 18px; padding:12px 14px; background:rgba(247,240,223,0.04); border:1px solid var(--borde); border-radius:12px; }
+  .tabla b.clave { font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--oro); word-break:break-word; align-self:start; font-weight:600; }
+  .tabla span { color:var(--suave); font-size:15px; }
+  @media (max-width:600px) { .tabla > div { grid-template-columns:1fr; } }
+
+  .pie { margin-top:52px; padding-top:26px; border-top:1px solid var(--borde); display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; }
+  .pie .fecha { font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.14em; color:var(--tenue); }
+
+  /* un idioma cada vez cuando hay javascript; sin el se ven los tres */
+  html.js [data-idioma] { display:none; }
+  html.js [data-idioma].activo { display:block; }
+  .separador { border:0; border-top:1px dashed var(--borde); margin:60px 0 40px; }
+  html.js .separador { display:none; }
+
+  @media (max-width:560px) {
+    .barra { padding:9px 12px; gap:9px; }
+    .marca { display:none; }
+    .volver { padding:9px 14px 9px 11px; font-size:13px; }
+    main { padding:28px 16px 80px; }
+    .entradilla { font-size:17px; }
+    .resumen { padding:18px; border-radius:16px; }
+  }
+</style>
+<script>document.documentElement.className += ' js';</script>
+</head>
+<body>
+
+<a class="saltar" href="#contenido">Skip to the text</a>
+
+<header class="barra">
+  <a class="volver" href="/" id="volver">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+    <span id="etiquetaVolver">Back to the game</span>
+  </a>
+  <div class="marca">EOGUESSR<em>ORBITAL PUZZLE</em></div>
+  <div class="idiomas" role="group" aria-label="Language">
+    <button type="button" data-elige="en" aria-pressed="true" lang="en" title="English">EN</button>
+    <button type="button" data-elige="es" aria-pressed="false" lang="es" title="Español">ES</button>
+    <button type="button" data-elige="gl" aria-pressed="false" lang="gl" title="Galego">GL</button>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- ═══════════════════════ ENGLISH ═══════════════════════ -->
+<div data-idioma="en" class="activo" lang="en">
+  <p class="kicker">PRIVACY AND LEGAL NOTICE · UPDATED 24 AUGUST 2026</p>
+  <h1>What EOGuessr knows about you</h1>
+  <p class="entradilla">Almost nothing. It is a free game made by one person, with no ads, no payments and nothing sold or shared. This page says exactly what is stored, why, and how to get rid of it.</p>
+
+  <div class="resumen">
+    <h2>The short version</h2>
+    <ul>
+      <li><b>1</b><span>You can play without an account, and without one nothing about you leaves your device.</span></li>
+      <li><b>2</b><span>No cookies. Visits are counted without identifying anyone, so there is no consent banner.</span></li>
+      <li><b>3</b><span>Only a tournament asks for an email, and only while one is open.</span></li>
+      <li><b>4</b><span>Write to us and anything of yours is deleted, whole.</span></li>
+    </ul>
+  </div>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>01</i>Who is responsible</h2>
+    <div class="ficha">
+      <b>Data controller</b>
+      Michael Cebral · <a href="mailto:michaelcebralclase@gmail.com">michaelcebralclase@gmail.com</a><br>
+      <span class="suave">Owner of eoguessr.app for the purposes of Spanish Law 34/2002 on information society services.</span>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>02</i>Playing without an account</h2>
+    <p>Since 19 August 2026 the game has <strong>no sign up and no leaderboards</strong>. You open it and you play. Your name, your icon, your best scores and your settings live only in your browser's local storage and never reach our server. Clearing your browser data clears them. There is nothing to ask us for, because we hold nothing of yours.</p>
+    <p>These are all the keys the game writes, so you can check them yourself:</p>
+    <div class="tabla">
+      <div><b class="clave">eoguessr-proto-v2</b><span>Your progress: name, icon, coins, best scores and settings.</span></div>
+      <div><b class="clave">eo-jugador</b><span>A random local identifier so that each player gets different targets. It is not tied to a person.</span></div>
+      <div><b class="clave">eo-pase</b><span>Your tournament pass, and only if you join one.</span></div>
+      <div><b class="clave">eoguessr-session, eoguessr-pkce</b><span>Left over from the account system, which is switched off. Empty unless you signed in before August 2026.</span></div>
+      <div><b class="clave">eo-idioma-legal</b><span>Which language you chose on this page.</span></div>
+      <div><b class="clave">eo-debug</b><span>Only if you turn on test mode yourself.</span></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>03</i>Tournaments</h2>
+    <p>A tournament needs to know who you are, and it is the only part of the game that does. When you sign up for one, this is what is stored on our side:</p>
+    <ul>
+      <li><strong>Your email</strong>, to tell you when it starts and to get you back into your entry on another device.</li>
+      <li><strong>Your call sign</strong>, the one you choose and the one shown on the board.</li>
+      <li><strong>Your attempt of the day</strong>: the targets you were given, the verdict of each round, your total, your efficiency and the distance of each pin.</li>
+    </ul>
+    <p>The legal basis is performing the service you asked for when you signed up, article 6.1.b of the GDPR, plus your consent for the announcement email. None of it is used for profiling or advertising, and no decision about you is taken automatically. While no tournament is open none of this applies: you are never asked for an email anywhere in the game.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>04</i>Cookies and counting visits</h2>
+    <p>This site sets <strong>no cookies at all</strong>. You can check in your browser. Visits are counted by Vercel Web Analytics: aggregate numbers, served from our own domain, with no cookies and no personal identifiers. That is why there is no consent banner, there would be nothing to consent to.</p>
+    <p class="suave">Until 19 August 2026 the site loaded Google Analytics, which did set two cookies that lasted thirteen months. It was removed.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>05</i>Who else is involved</h2>
+    <p><strong>Processors.</strong> Vercel hosts the site and counts the visits. Supabase holds the tournament database. Your browser never talks to Supabase, our server does. If a tournament announcement goes out by email, it is sent through Resend.</p>
+    <p><strong>Loaded straight from your browser.</strong> While you play, the guessing map asks OpenFreeMap for its tiles and EOX for its satellite tiles, and Esri when the aerial base is switched on. Those requests leave your own device, so those services see your address, exactly like any image loaded from another site. They never receive your email or anything about your game.</p>
+    <p><strong>Not from your browser.</strong> The satellite scenes come from Copernicus and from NASA through our own server, so neither of them ever sees your address.</p>
+    <p class="suave">Vercel, Supabase and Resend are companies based outside the European Union and may process data outside it, under the standard contractual clauses of the European Commission that each of them publishes in its data processing agreement.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>06</i>How long any of it is kept</h2>
+    <p>What lives in your browser lives there until you clear it. What a tournament stores is kept while the tournament and its board are up, and it goes when you ask for it to go. Accounts created before August 2026 are still stored and unused: write to us and we delete them.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>07</i>Your rights</h2>
+    <p>You can ask for access, rectification, erasure, portability, restriction and objection, and you can withdraw your consent at any time.</p>
+    <ul>
+      <li>Write to <a href="mailto:michaelcebralclase@gmail.com">michaelcebralclase@gmail.com</a> and it is done. There is one person reading, so it will not take long.</li>
+      <li>If you ever created an account, ask and it is deleted whole, scores included. When a tournament is open, the <em>Delete my account</em> button is back in the in game settings.</li>
+      <li>If you believe something has been handled badly, you may complain to the Spanish data protection authority, <a href="https://www.aepd.es" rel="noopener">aepd.es</a>.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>08</i>Minors</h2>
+    <p>The game is not aimed at children under 14, which is the age Spanish law sets for consenting to this on your own. If you are younger, do not sign up for a tournament. You can still play everything else without giving anything.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>09</i>Changes</h2>
+    <p>If any of this changes, the date at the top changes with it.</p>
+  </section>
+
+  <div class="pie">
+    <a class="volver" href="/">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      <span>Back to the game</span>
+    </a>
+    <span class="fecha">UPDATED 24 AUGUST 2026</span>
+  </div>
+</div>
+
+<hr class="separador">
+
+<!-- ═══════════════════════ ESPAÑOL ═══════════════════════ -->
+<div data-idioma="es" lang="es">
+  <p class="kicker">PRIVACIDAD Y AVISO LEGAL · 24 DE AGOSTO DE 2026</p>
+  <h1>Qué sabe EOGuessr de ti</h1>
+  <p class="entradilla">Casi nada. Es un juego gratuito hecho por una persona, sin publicidad, sin cobros y sin vender ni ceder nada a nadie. Esta página cuenta exactamente qué se guarda, para qué y cómo borrarlo.</p>
+
+  <div class="resumen">
+    <h2>En cuatro líneas</h2>
+    <ul>
+      <li><b>1</b><span>Puedes jugar sin cuenta, y sin cuenta no sale nada tuyo de tu dispositivo.</span></li>
+      <li><b>2</b><span>No hay cookies. Las visitas se cuentan sin identificar a nadie, así que no hay banner de consentimiento.</span></li>
+      <li><b>3</b><span>Solo el torneo pide correo, y solo mientras haya uno abierto.</span></li>
+      <li><b>4</b><span>Escríbenos y se borra todo lo tuyo, entero.</span></li>
+    </ul>
+  </div>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>01</i>Quién responde</h2>
+    <div class="ficha">
+      <b>Responsable del tratamiento</b>
+      Michael Cebral · <a href="mailto:michaelcebralclase@gmail.com">michaelcebralclase@gmail.com</a><br>
+      <span class="suave">Titular del sitio eoguessr.app a efectos de la Ley 34/2002, de servicios de la sociedad de la información.</span>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>02</i>Jugar sin cuenta</h2>
+    <p>Desde el 19 de agosto de 2026 el juego <strong>no tiene registro ni clasificaciones</strong>. Se entra y se juega. Tu nombre, tu icono, tus mejores marcas y tus ajustes viven solo en el almacenamiento local de tu navegador y nunca llegan a nuestro servidor. Se borran al limpiar los datos del navegador. No hay nada que pedirnos porque no tenemos nada tuyo.</p>
+    <p>Estas son todas las claves que escribe el juego, para que puedas comprobarlo tú:</p>
+    <div class="tabla">
+      <div><b class="clave">eoguessr-proto-v2</b><span>Tu progreso: nombre, icono, monedas, mejores marcas y ajustes.</span></div>
+      <div><b class="clave">eo-jugador</b><span>Un identificador local al azar, para que a cada quien le toquen objetivos distintos. No está unido a ninguna persona.</span></div>
+      <div><b class="clave">eo-pase</b><span>Tu pase del torneo, y solo si te apuntas a uno.</span></div>
+      <div><b class="clave">eoguessr-session, eoguessr-pkce</b><span>Restos del sistema de cuentas, que está apagado. Vacías salvo que entraras antes de agosto de 2026.</span></div>
+      <div><b class="clave">eo-idioma-legal</b><span>Qué idioma elegiste en esta página.</span></div>
+      <div><b class="clave">eo-debug</b><span>Solo si enciendes tú el modo de pruebas.</span></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>03</i>El torneo</h2>
+    <p>El torneo necesita saber quién eres, y es la única parte del juego que lo necesita. Al apuntarte se guarda en nuestro lado:</p>
+    <ul>
+      <li><strong>Tu correo</strong>, para avisarte del comienzo y para devolverte a tu inscripción desde otro dispositivo.</li>
+      <li><strong>Tu mote</strong>, el que eliges y el que sale en el tablero.</li>
+      <li><strong>Tu intento del día</strong>: los objetivos que te tocaron, el veredicto de cada ronda, tu total, tu eficiencia y la distancia de cada chincheta.</li>
+    </ul>
+    <p>La base jurídica es la ejecución del servicio que pides al apuntarte, artículo 6.1.b del RGPD, más tu consentimiento para el aviso por correo. Nada de esto se usa para perfilarte ni para publicidad, y ninguna decisión sobre ti se toma de forma automática. Mientras no haya torneo abierto, nada de esto aplica: no se te pide el correo en ningún sitio.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>04</i>Cookies y recuento de visitas</h2>
+    <p>Este sitio <strong>no pone ninguna cookie</strong>. Puedes comprobarlo en tu navegador. Las visitas las cuenta Vercel Web Analytics: cifras agregadas, servidas desde nuestro propio dominio, sin cookies y sin identificadores de persona. Por eso no hay banner de consentimiento, no habría a qué consentir.</p>
+    <p class="suave">Hasta el 19 de agosto de 2026 el sitio cargaba Google Analytics, que sí ponía dos cookies de trece meses. Se retiró.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>05</i>Quién más toca esto</h2>
+    <p><strong>Encargados del tratamiento.</strong> Vercel aloja el sitio y cuenta las visitas. Supabase guarda la base de datos del torneo. Tu navegador nunca habla con Supabase, habla nuestro servidor. Si el aviso de comienzo del torneo sale por correo, se envía a través de Resend.</p>
+    <p><strong>Lo que carga tu navegador directamente.</strong> Mientras juegas, el mapa de la chincheta pide sus teselas a OpenFreeMap y las de satélite a EOX, y a Esri cuando enciendes la base aérea. Esas peticiones salen de tu equipo, así que esos servicios ven tu dirección, igual que cualquier imagen que cargues de otra web. No les llega tu correo ni nada de tu partida.</p>
+    <p><strong>Lo que no carga tu navegador.</strong> Las escenas de satélite vienen de Copernicus y de la NASA a través de nuestro propio servidor, así que ninguno de los dos ve nunca tu dirección.</p>
+    <p class="suave">Vercel, Supabase y Resend son empresas de fuera de la Unión Europea y pueden tratar datos fuera de ella, al amparo de las cláusulas contractuales tipo de la Comisión Europea que cada una publica en su acuerdo de tratamiento.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>06</i>Cuánto tiempo se guarda</h2>
+    <p>Lo que vive en tu navegador vive ahí hasta que lo limpies. Lo que guarda un torneo se conserva mientras el torneo y su tablero estén en pie, y se va cuando pidas que se vaya. Las cuentas creadas antes de agosto de 2026 siguen guardadas y sin usar: escríbenos y las borramos.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>07</i>Tus derechos</h2>
+    <p>Puedes pedir acceso, rectificación, supresión, portabilidad, limitación y oposición, y puedes retirar tu consentimiento cuando quieras.</p>
+    <ul>
+      <li>Escribe a <a href="mailto:michaelcebralclase@gmail.com">michaelcebralclase@gmail.com</a> y se hace. Hay una persona leyendo, así que no tarda.</li>
+      <li>Si llegaste a crear una cuenta, pídelo y se borra entera, con sus marcas. Cuando el torneo esté abierto, el botón <em>Borrar mi cuenta</em> vuelve a estar en los ajustes del juego.</li>
+      <li>Si crees que algo se ha hecho mal, puedes reclamar ante la Agencia Española de Protección de Datos, <a href="https://www.aepd.es" rel="noopener">aepd.es</a>.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>08</i>Menores</h2>
+    <p>El juego no está dirigido a menores de 14 años, que es la edad que pone la ley española para consentir esto por cuenta propia. Si tienes menos, no te apuntes a un torneo. Todo lo demás puedes jugarlo igual sin dar nada.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>09</i>Cambios</h2>
+    <p>Si esto cambia, cambiará la fecha de arriba.</p>
+  </section>
+
+  <div class="pie">
+    <a class="volver" href="/">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      <span>Volver al juego</span>
+    </a>
+    <span class="fecha">24 DE AGOSTO DE 2026</span>
+  </div>
+</div>
+
+<hr class="separador">
+
+<!-- ═══════════════════════ GALEGO ═══════════════════════ -->
+<div data-idioma="gl" lang="gl">
+  <p class="kicker">PRIVACIDADE E AVISO LEGAL · 24 DE AGOSTO DE 2026</p>
+  <h1>Que sabe EOGuessr de ti</h1>
+  <p class="entradilla">Case nada. É un xogo gratuíto feito por unha persoa, sen publicidade, sen cobros e sen vender nin ceder nada a ninguén. Esta páxina conta exactamente que se garda, para que e como borralo.</p>
+
+  <div class="resumen">
+    <h2>En catro liñas</h2>
+    <ul>
+      <li><b>1</b><span>Podes xogar sen conta, e sen conta non sae nada teu do teu dispositivo.</span></li>
+      <li><b>2</b><span>Non hai cookies. As visitas cóntanse sen identificar a ninguén, así que non hai banner de consentimento.</span></li>
+      <li><b>3</b><span>Só o torneo pide correo, e só mentres haxa un aberto.</span></li>
+      <li><b>4</b><span>Escríbenos e bórrase todo o teu, enteiro.</span></li>
+    </ul>
+  </div>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>01</i>Quen responde</h2>
+    <div class="ficha">
+      <b>Responsable do tratamento</b>
+      Michael Cebral · <a href="mailto:michaelcebralclase@gmail.com">michaelcebralclase@gmail.com</a><br>
+      <span class="suave">Titular do sitio eoguessr.app para efectos da Lei 34/2002, de servizos da sociedade da información.</span>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>02</i>Xogar sen conta</h2>
+    <p>Desde o 19 de agosto de 2026 o xogo <strong>non ten rexistro nin clasificacións</strong>. Éntrase e xógase. O teu nome, a túa icona, as túas mellores marcas e os teus axustes viven só no almacenamento local do teu navegador e nunca chegan ao noso servidor. Bórranse ao limpar os datos do navegador. Non hai nada que pedirnos porque non temos nada teu.</p>
+    <p>Estas son todas as claves que escribe o xogo, para que o poidas comprobar ti:</p>
+    <div class="tabla">
+      <div><b class="clave">eoguessr-proto-v2</b><span>O teu progreso: nome, icona, moedas, mellores marcas e axustes.</span></div>
+      <div><b class="clave">eo-jugador</b><span>Un identificador local ao chou, para que a cada quen lle toquen obxectivos distintos. Non está unido a ningunha persoa.</span></div>
+      <div><b class="clave">eo-pase</b><span>O teu pase do torneo, e só se te apuntas a un.</span></div>
+      <div><b class="clave">eoguessr-session, eoguessr-pkce</b><span>Restos do sistema de contas, que está apagado. Baleiras agás que entrases antes de agosto de 2026.</span></div>
+      <div><b class="clave">eo-idioma-legal</b><span>Que idioma escolliches nesta páxina.</span></div>
+      <div><b class="clave">eo-debug</b><span>Só se acendes ti o modo de probas.</span></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>03</i>O torneo</h2>
+    <p>O torneo necesita saber quen es, e é a única parte do xogo que o necesita. Ao apuntarte gárdase no noso lado:</p>
+    <ul>
+      <li><strong>O teu correo</strong>, para avisarte do comezo e para devolverte á túa inscrición desde outro dispositivo.</li>
+      <li><strong>O teu alcume</strong>, o que escolles e o que sae no taboleiro.</li>
+      <li><strong>O teu intento do día</strong>: os obxectivos que che tocaron, o veredicto de cada rolda, o teu total, a túa eficiencia e a distancia de cada chincheta.</li>
+    </ul>
+    <p>A base xurídica é a execución do servizo que pides ao apuntarte, artigo 6.1.b do RXPD, máis o teu consentimento para o aviso por correo. Nada disto se usa para perfilarte nin para publicidade, e ningunha decisión sobre ti se toma de forma automática. Mentres non haxa torneo aberto, nada disto se aplica: non se che pide o correo en ningún sitio.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>04</i>Cookies e reconto de visitas</h2>
+    <p>Este sitio <strong>non pon ningunha cookie</strong>. Podes comprobalo no teu navegador. As visitas cóntaas Vercel Web Analytics: cifras agregadas, servidas desde o noso propio dominio, sen cookies e sen identificadores de persoa. Por iso non hai banner de consentimento, non habería a que consentir.</p>
+    <p class="suave">Ata o 19 de agosto de 2026 o sitio cargaba Google Analytics, que si poñía dúas cookies de trece meses. Retirouse.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>05</i>Quen máis toca isto</h2>
+    <p><strong>Encargados do tratamento.</strong> Vercel alberga o sitio e conta as visitas. Supabase garda a base de datos do torneo. O teu navegador nunca fala con Supabase, fala o noso servidor. Se o aviso de comezo do torneo sae por correo, envíase a través de Resend.</p>
+    <p><strong>O que carga o teu navegador directamente.</strong> Mentres xogas, o mapa da chincheta pide as súas teselas a OpenFreeMap e as de satélite a EOX, e a Esri cando acendes a base aérea. Esas peticións saen do teu equipo, así que eses servizos ven o teu enderezo, igual que calquera imaxe que cargues doutra web. Non lles chega o teu correo nin nada da túa partida.</p>
+    <p><strong>O que non carga o teu navegador.</strong> As escenas de satélite veñen de Copernicus e da NASA a través do noso propio servidor, así que ningún dos dous ve nunca o teu enderezo.</p>
+    <p class="suave">Vercel, Supabase e Resend son empresas de fóra da Unión Europea e poden tratar datos fóra dela, ao amparo das cláusulas contractuais tipo da Comisión Europea que cada unha publica no seu acordo de tratamento.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>06</i>Canto tempo se garda</h2>
+    <p>O que vive no teu navegador vive aí ata que o limpes. O que garda un torneo consérvase mentres o torneo e o seu taboleiro estean en pé, e vaise cando pidas que se vaia. As contas creadas antes de agosto de 2026 seguen gardadas e sen usar: escríbenos e borrámolas.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>07</i>Os teus dereitos</h2>
+    <p>Podes pedir acceso, rectificación, supresión, portabilidade, limitación e oposición, e podes retirar o teu consentimento cando queiras.</p>
+    <ul>
+      <li>Escribe a <a href="mailto:michaelcebralclase@gmail.com">michaelcebralclase@gmail.com</a> e faise. Hai unha persoa lendo, así que non tarda.</li>
+      <li>Se chegaches a crear unha conta, pídeo e bórrase enteira, coas súas marcas. Cando o torneo estea aberto, o botón <em>Borrar a miña conta</em> volve estar nos axustes do xogo.</li>
+      <li>Se cres que algo se fixo mal, podes reclamar ante a Axencia Española de Protección de Datos, <a href="https://www.aepd.es" rel="noopener">aepd.es</a>.</li>
+    </ul>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>08</i>Menores</h2>
+    <p>O xogo non está dirixido a menores de 14 anos, que é a idade que pon a lei española para consentir isto por conta propia. Se tes menos, non te apuntes a un torneo. Todo o demais podes xogalo igual sen dar nada.</p>
+  </section>
+
+  <section class="bloque">
+    <h2 class="titulo"><i>09</i>Cambios</h2>
+    <p>Se isto cambia, cambiará a data de arriba.</p>
+  </section>
+
+  <div class="pie">
+    <a class="volver" href="/">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      <span>Volver ao xogo</span>
+    </a>
+    <span class="fecha">24 DE AGOSTO DE 2026</span>
+  </div>
+</div>
+
+</main>
+
+<script>
+(function () {
+  var IDIOMAS = ['en', 'es', 'gl'];
+  var VOLVER = { en: 'Back to the game', es: 'Volver al juego', gl: 'Volver ao xogo' };
+  var TITULO = {
+    en: 'Privacy and legal notice · EOGuessr',
+    es: 'Privacidad y aviso legal · EOGuessr',
+    gl: 'Privacidade e aviso legal · EOGuessr'
+  };
+  var botones = document.querySelectorAll('[data-elige]');
+  var bloques = document.querySelectorAll('[data-idioma]');
+
+  function pon(l, guarda) {
+    if (IDIOMAS.indexOf(l) < 0) l = 'en';
+    document.documentElement.lang = l;
+    document.title = TITULO[l];
+    for (var i = 0; i < bloques.length; i++) {
+      bloques[i].classList.toggle('activo', bloques[i].getAttribute('data-idioma') === l);
+    }
+    for (var j = 0; j < botones.length; j++) {
+      botones[j].setAttribute('aria-pressed', botones[j].getAttribute('data-elige') === l ? 'true' : 'false');
+    }
+    document.getElementById('etiquetaVolver').textContent = VOLVER[l];
+    if (guarda) {
+      try { localStorage.setItem('eo-idioma-legal', l); } catch (e) {}
+      if (history.replaceState) history.replaceState(null, '', '#' + l);
+    }
+  }
+
+  // El predeterminado es el ingles. Manda lo que pida la direccion, y si no,
+  // lo ultimo que se eligiera aqui.
+  var pedido = (location.hash || '').replace('#', '').toLowerCase();
+  var guardado = null;
+  try { guardado = localStorage.getItem('eo-idioma-legal'); } catch (e) {}
+  pon(IDIOMAS.indexOf(pedido) >= 0 ? pedido : (IDIOMAS.indexOf(guardado) >= 0 ? guardado : 'en'), false);
+
+  for (var k = 0; k < botones.length; k++) {
+    botones[k].addEventListener('click', function () { pon(this.getAttribute('data-elige'), true); });
+  }
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '').toLowerCase();
+    if (IDIOMAS.indexOf(h) >= 0) pon(h, false);
+  });
+
+  // Si se llego desde el juego, volver no deja una entrada nueva en el historial.
+  var volver = document.getElementById('volver');
+  if (volver) {
+    volver.addEventListener('click', function (e) {
+      try {
+        var d = document.referrer ? new URL(document.referrer) : null;
+        if (d && d.origin === location.origin && d.pathname === '/' && history.length > 1) {
+          e.preventDefault();
+          history.back();
+        }
+      } catch (err) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# No crawlable content behind the API proxy or caches.
+Disallow: /api/
+
+Sitemap: https://eoguessr.app/sitemap.xml

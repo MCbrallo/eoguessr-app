@@ -1,0 +1,24 @@
+# Secrets — NEVER commit
+.env
+.env.*
+!.env.example
+
+node_modules
+dist
+dist-web
+dist-ssr
+*.local
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+data/eo-cache/
+data/scene-cache/
+
+.vercel
+
+# Archivos locales
+.partykit/
+*.stackdump
+*.zip
+*.bak

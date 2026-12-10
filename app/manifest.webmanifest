@@ -1,0 +1,19 @@
+{
+  "name": "EOGuessr, read the planet from orbit",
+  "short_name": "EOGuessr",
+  "description": "A free daily satellite guessing game. Read a hidden place on Earth through five satellite signals, then drop your pin.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1024",
+  "theme_color": "#0d1024",
+  "categories": ["games", "education", "entertainment"],
+  "lang": "en",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

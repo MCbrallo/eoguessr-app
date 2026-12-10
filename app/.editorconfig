@@ -1,0 +1,9 @@
+# Keep every file exactly as shipped. Do not reindent or trim anything.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = false
+trim_trailing_whitespace = false
+# Intentionally NO indent_style / indent_size so nothing gets re-indented.

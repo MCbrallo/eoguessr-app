@@ -1,0 +1,2 @@
+# El prototipo se sirve byte a byte: git no debe tocar finales de linea nunca.
+* -text
